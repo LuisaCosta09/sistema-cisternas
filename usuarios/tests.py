@@ -1,3 +1,4 @@
+from django.contrib.auth.models import Permission
 from django.test import TestCase
 from django.urls import reverse
 
@@ -12,6 +13,17 @@ class UsuarioCrudTests(TestCase):
             password="senha123",
             nome="Pedro",
             cpf="12345678909",
+        )
+        self.usuario.user_permissions.add(
+            *Permission.objects.filter(
+                content_type__app_label="usuarios",
+                codename__in=(
+                    "view_usuario",
+                    "add_usuario",
+                    "change_usuario",
+                    "delete_usuario",
+                ),
+            )
         )
 
         self.client.force_login(self.usuario)

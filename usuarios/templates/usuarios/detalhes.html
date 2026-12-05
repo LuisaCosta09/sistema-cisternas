@@ -13,7 +13,7 @@
         {% if request.user.is_staff %}
             <a class="btn btn-outline-secondary" href="{% url 'usuario_listar' %}">Voltar para a listagem</a>
         {% endif %}
-        <a class="btn btn-info" href="{% url 'usuario_editar' usuario.pk %}">Editar usuário</a>
+        {% if perms.usuarios.change_usuario %}<a class="btn btn-info" href="{% url 'usuario_editar' usuario.pk %}">Editar usuário</a>{% endif %}
     </div>
 </div>
 
@@ -41,7 +41,7 @@
 
         <hr class="my-4">
 
-        <a class="btn btn-outline-danger" href="{% url 'usuario_excluir' usuario.pk %}">Excluir usuário</a>
+        {% if perms.usuarios.delete_usuario %}<a class="btn btn-outline-danger" href="{% url 'usuario_excluir' usuario.pk %}">Excluir usuário</a>{% endif %}
     </div>
 </div>
 

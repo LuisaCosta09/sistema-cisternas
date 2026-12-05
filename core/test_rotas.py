@@ -1,3 +1,4 @@
+from django.contrib.auth.models import Permission
 from django.test import TestCase
 from django.urls import reverse
 
@@ -30,6 +31,24 @@ class RotasProtegidasTests(TestCase):
             password="Senha#Forte2026!",
             nome="Teste Rotas",
             cpf="52998224725",
+        )
+        self.usuario.user_permissions.add(
+            *Permission.objects.filter(
+                content_type__app_label__in=(
+                    "usuarios",
+                    "cisternas",
+                    "monitoramentos",
+                    "alertas",
+                    "abastecimentos",
+                ),
+                codename__in=(
+                    "view_usuario", "add_usuario", "change_usuario", "delete_usuario",
+                    "view_cisterna", "add_cisterna", "change_cisterna", "delete_cisterna",
+                    "view_monitoramento", "add_monitoramento", "change_monitoramento", "delete_monitoramento",
+                    "view_alerta", "add_alerta", "change_alerta", "delete_alerta",
+                    "view_abastecimento", "add_abastecimento", "change_abastecimento", "delete_abastecimento",
+                ),
+            )
         )
 
     def test_visitante_e_redirecionado_ao_login(self):

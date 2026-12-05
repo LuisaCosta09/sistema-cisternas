@@ -11,7 +11,7 @@
             Total de abastecimentos registrados: {{ quantidade_abastecimentos }}.
         </p>
     </div>
-    <a class="btn btn-info" href="{% url 'abastecimento_criar' %}">Cadastrar abastecimento</a>
+    {% if perms.abastecimentos.add_abastecimento %}<a class="btn btn-info" href="{% url 'abastecimento_criar' %}">Cadastrar abastecimento</a>{% endif %}
 </div>
 
 {% if abastecimentos %}
@@ -48,8 +48,8 @@
                     <td>
                         <div class="d-flex flex-wrap gap-2">
                             <a class="btn btn-sm btn-outline-neutro" href="{% url 'abastecimento_detalhar' abastecimento.pk %}">Detalhes</a>
-                            <a class="btn btn-sm btn-outline-secondary" href="{% url 'abastecimento_editar' abastecimento.pk %}">Editar</a>
-                            <a class="btn btn-sm btn-outline-danger" href="{% url 'abastecimento_excluir' abastecimento.pk %}">Excluir</a>
+                            {% if perms.abastecimentos.change_abastecimento %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'abastecimento_editar' abastecimento.pk %}">Editar</a>{% endif %}
+                            {% if perms.abastecimentos.delete_abastecimento %}<a class="btn btn-sm btn-outline-danger" href="{% url 'abastecimento_excluir' abastecimento.pk %}">Excluir</a>{% endif %}
                         </div>
                     </td>
                 </tr>
@@ -66,7 +66,7 @@
             Registre o primeiro abastecimento informando o usuário,
             a cisterna, a quantidade de água e os demais dados solicitados.
         </p>
-        <a class="btn btn-info" href="{% url 'abastecimento_criar' %}">Cadastrar primeiro abastecimento</a>
+        {% if perms.abastecimentos.add_abastecimento %}<a class="btn btn-info" href="{% url 'abastecimento_criar' %}">Cadastrar primeiro abastecimento</a>{% endif %}
     </div>
 </div>
 {% endif %}

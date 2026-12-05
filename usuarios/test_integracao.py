@@ -1,6 +1,7 @@
 import re
 
 from django.test import Client, TestCase
+from django.contrib.auth.models import Permission
 from django.urls import reverse
 from django.utils import timezone
 
@@ -19,6 +20,26 @@ class AutenticacaoIntegracaoTests(TestCase):
             password="Teste#Integracao2026!",
             nome="Pedro Integracao",
             cpf="52998224725",
+        )
+        self.usuario.user_permissions.add(
+            *Permission.objects.filter(
+                content_type__app_label__in=(
+                    "cisternas",
+                    "monitoramentos",
+                    "alertas",
+                    "abastecimentos",
+                ),
+                codename__in=(
+                    "view_cisterna",
+                    "view_monitoramento",
+                    "view_alerta",
+                    "view_abastecimento",
+                ),
+            ),
+            *Permission.objects.filter(
+                content_type__app_label="usuarios",
+                codename__in=("view_usuario", "change_usuario", "delete_usuario"),
+            ),
         )
 
     def test_visitante_volta_a_rota_protegida_apos_login(self):
@@ -224,6 +245,32 @@ class AutenticacaoIntegracaoTests(TestCase):
         )
         self.assertNotIn("_auth_user_id", self.client.session)
 
+    def test_usuario_comum_nao_altera_suas_proprias_permissoes(self):
+        permissao = Permission.objects.get(
+            content_type__app_label="usuarios",
+            codename="add_usuario",
+        )
+        self.client.force_login(self.usuario)
+
+        resposta = self.client.post(
+            reverse("usuario_editar", args=[self.usuario.pk]),
+            {
+                "username": self.usuario.username,
+                "email": self.usuario.email,
+                "nome": self.usuario.nome,
+                "cpf": self.usuario.cpf,
+                "is_staff": "on",
+                "is_superuser": "on",
+                "user_permissions": [str(permissao.pk)],
+            },
+        )
+
+        self.assertEqual(resposta.status_code, 302)
+        self.usuario.refresh_from_db()
+        self.assertFalse(self.usuario.is_staff)
+        self.assertFalse(self.usuario.is_superuser)
+        self.assertFalse(self.usuario.has_perm("usuarios.add_usuario"))
+
     def test_usuario_nao_exclui_cisterna_com_registros_de_terceiros(self):
         outro_usuario = Usuario.objects.create_user(
             username="terceiro_monitoramento",
@@ -267,6 +314,17 @@ class AutenticacaoIntegracaoTests(TestCase):
     def test_usuario_staff_consegue_usar_crud_de_usuarios(self):
         self.usuario.is_staff = True
         self.usuario.save(update_fields=("is_staff",))
+        self.usuario.user_permissions.add(
+            *Permission.objects.filter(
+                content_type__app_label="usuarios",
+                codename__in=(
+                    "view_usuario",
+                    "add_usuario",
+                    "change_usuario",
+                    "delete_usuario",
+                ),
+            )
+        )
         self.client.force_login(self.usuario)
 
         self.assertEqual(

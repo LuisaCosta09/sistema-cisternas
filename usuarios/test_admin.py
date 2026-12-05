@@ -1,5 +1,5 @@
 from django.contrib.auth import authenticate
-from django.contrib.auth.models import User
+from django.contrib.auth.models import Permission, User
 from django.test import TestCase
 from django.urls import reverse
 from .models import Usuario
@@ -72,3 +72,37 @@ class UsuarioAdminTests(TestCase):
         self.assertEqual(usuario.nome, "Usuario Editado")
         self.assertEqual(usuario.password, senha_hash)
         self.assertTrue(usuario.check_password("R3de!Cisternas#2026"))
+
+    def test_admin_pode_conceder_permissoes_pelo_django_admin(self):
+        usuario = Usuario.objects.create_user(
+            username="usuario_permissao",
+            email="usuario-permissao@example.com",
+            nome="Usuario Permissao",
+            cpf="52998224725",
+        )
+        permissao = Permission.objects.get(
+            content_type__app_label="cisternas",
+            codename="view_cisterna",
+        )
+        url = reverse("admin:usuarios_usuario_change", args=[usuario.pk])
+
+        resposta = self.client.get(url)
+        self.assertEqual(resposta.status_code, 200)
+        self.assertContains(resposta, 'id="id_user_permissions"')
+
+        resposta = self.client.post(
+            url,
+            {
+                "username": usuario.username,
+                "email": usuario.email,
+                "nome": usuario.nome,
+                "cpf": usuario.cpf,
+                "is_active": "on",
+                "user_permissions": [str(permissao.pk)],
+                "_save": "Salvar",
+            },
+        )
+
+        self.assertEqual(resposta.status_code, 302)
+        usuario.refresh_from_db()
+        self.assertTrue(usuario.has_perm("cisternas.view_cisterna"))

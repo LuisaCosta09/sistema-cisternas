@@ -11,7 +11,7 @@
     </div>
     <div class="d-flex flex-wrap gap-2">
         <a class="btn btn-outline-secondary" href="{% url 'alerta_listar' %}">Voltar para a listagem</a>
-        <a class="btn btn-info" href="{% url 'alerta_editar' alerta.pk %}">Editar alerta</a>
+        {% if perms.alertas.change_alerta %}<a class="btn btn-info" href="{% url 'alerta_editar' alerta.pk %}">Editar alerta</a>{% endif %}
     </div>
 </div>
 
@@ -42,7 +42,7 @@
 
         <hr class="my-4">
 
-        <a class="btn btn-outline-danger" href="{% url 'alerta_excluir' alerta.pk %}">Excluir alerta</a>
+        {% if perms.alertas.delete_alerta %}<a class="btn btn-outline-danger" href="{% url 'alerta_excluir' alerta.pk %}">Excluir alerta</a>{% endif %}
     </div>
 </div>
 {% endblock %}

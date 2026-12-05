@@ -1,5 +1,6 @@
 from decimal import Decimal
 
+from django.contrib.auth.models import Permission
 from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
@@ -18,6 +19,17 @@ class MonitoramentoCrudTests(TestCase):
             password="senha123",
             nome="Pedro",
             cpf="12345678909",
+        )
+        self.usuario.user_permissions.add(
+            *Permission.objects.filter(
+                content_type__app_label="monitoramentos",
+                codename__in=(
+                    "view_monitoramento",
+                    "add_monitoramento",
+                    "change_monitoramento",
+                    "delete_monitoramento",
+                ),
+            )
         )
 
         self.client.force_login(self.usuario)

@@ -11,7 +11,7 @@
             Total de alertas registrados: {{ quantidade_alertas }}.
         </p>
     </div>
-    <a class="btn btn-info" href="{% url 'alerta_criar' %}">Cadastrar alerta</a>
+    {% if perms.alertas.add_alerta %}<a class="btn btn-info" href="{% url 'alerta_criar' %}">Cadastrar alerta</a>{% endif %}
 </div>
 
 {% if alertas %}
@@ -44,8 +44,8 @@
                     <td>
                         <div class="d-flex flex-wrap gap-2">
                             <a class="btn btn-sm btn-outline-neutro" href="{% url 'alerta_detalhar' alerta.pk %}">Detalhes</a>
-                            <a class="btn btn-sm btn-outline-secondary" href="{% url 'alerta_editar' alerta.pk %}">Editar</a>
-                            <a class="btn btn-sm btn-outline-danger" href="{% url 'alerta_excluir' alerta.pk %}">Excluir</a>
+                            {% if perms.alertas.change_alerta %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'alerta_editar' alerta.pk %}">Editar</a>{% endif %}
+                            {% if perms.alertas.delete_alerta %}<a class="btn btn-sm btn-outline-danger" href="{% url 'alerta_excluir' alerta.pk %}">Excluir</a>{% endif %}
                         </div>
                     </td>
                 </tr>
@@ -62,7 +62,7 @@
             Cadastre um alerta quando for necessário registrar uma
             ocorrência relacionada a alguma cisterna.
         </p>
-        <a class="btn btn-info" href="{% url 'alerta_criar' %}">Cadastrar primeiro alerta</a>
+        {% if perms.alertas.add_alerta %}<a class="btn btn-info" href="{% url 'alerta_criar' %}">Cadastrar primeiro alerta</a>{% endif %}
     </div>
 </div>
 {% endif %}

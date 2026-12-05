@@ -80,7 +80,7 @@ def _usuarios_visiveis_para(request):
 
 
 @login_required
-@permission_required('usuarios.view_usuario', raise_exception=True)
+@permission_required("usuarios.view_usuario", raise_exception=True)
 def usuario_listar(request):
     if not request.user.is_staff:
         return redirect("usuario_detalhar", pk=request.user.pk)
@@ -101,6 +101,7 @@ def usuario_listar(request):
 
 
 @login_required
+@permission_required("usuarios.add_usuario", raise_exception=True)
 @administrador_required
 def usuario_criar(request):
     if request.method == "POST":
@@ -132,7 +133,7 @@ def usuario_criar(request):
 
 
 @login_required
-@permission_required('usuarios.view_usuario', raise_exception=True)
+@permission_required("usuarios.view_usuario", raise_exception=True)
 def usuario_detalhar(request, pk):
     usuario = get_object_or_404(_usuarios_visiveis_para(request), pk=pk)
 
@@ -150,7 +151,7 @@ def usuario_detalhar(request, pk):
 
 
 @login_required
-@permission_required('usuarios.change_usuario', raise_exception=True)
+@permission_required("usuarios.change_usuario", raise_exception=True)
 def usuario_editar(request, pk):
     usuario = get_object_or_404(_usuarios_visiveis_para(request), pk=pk)
 
@@ -191,7 +192,7 @@ def usuario_editar(request, pk):
 
 
 @login_required
-@permission_required('usuarios.delete_usuario', raise_exception=True)
+@permission_required("usuarios.delete_usuario", raise_exception=True)
 def usuario_excluir(request, pk):
     usuario = get_object_or_404(_usuarios_visiveis_para(request), pk=pk)
     excluindo_propria_conta = usuario.pk == request.user.pk

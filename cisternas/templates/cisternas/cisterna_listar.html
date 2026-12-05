@@ -12,7 +12,7 @@
             Total de cisternas cadastradas: {{ quantidade_cisternas }}.
         </p>
     </div>
-    <a class="btn btn-info" href="{% url 'cisterna_criar' %}">Cadastrar cisterna</a>
+    {% if perms.cisternas.add_cisterna %}<a class="btn btn-info" href="{% url 'cisterna_criar' %}">Cadastrar cisterna</a>{% endif %}
 </div>
 
 {% if cisternas %}
@@ -57,8 +57,8 @@
                     <td>
                         <div class="d-flex flex-wrap gap-2">
                             <a class="btn btn-sm btn-outline-neutro" href="{% url 'cisterna_detalhar' cisterna.pk %}">Detalhes</a>
-                            <a class="btn btn-sm btn-outline-secondary" href="{% url 'cisterna_editar' cisterna.pk %}">Editar</a>
-                            <a class="btn btn-sm btn-outline-danger" href="{% url 'cisterna_excluir' cisterna.pk %}">Excluir</a>
+                            {% if perms.cisternas.change_cisterna %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'cisterna_editar' cisterna.pk %}">Editar</a>{% endif %}
+                            {% if perms.cisternas.delete_cisterna %}<a class="btn btn-sm btn-outline-danger" href="{% url 'cisterna_excluir' cisterna.pk %}">Excluir</a>{% endif %}
                         </div>
                     </td>
                 </tr>
@@ -75,7 +75,7 @@
             Cadastre a primeira cisterna para começar a registrar
             monitoramentos, alertas e abastecimentos.
         </p>
-        <a class="btn btn-info" href="{% url 'cisterna_criar' %}">Cadastrar primeira cisterna</a>
+        {% if perms.cisternas.add_cisterna %}<a class="btn btn-info" href="{% url 'cisterna_criar' %}">Cadastrar primeira cisterna</a>{% endif %}
     </div>
 </div>
 {% endif %}

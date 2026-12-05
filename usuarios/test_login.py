@@ -1,4 +1,5 @@
 
+from django.contrib.auth.models import Permission
 from django.test import TestCase
 from django.urls import reverse
 from .models import Usuario
@@ -11,6 +12,12 @@ class LoginLogoutTests(TestCase):
             password="Senha#Forte2026!",
             nome="Teste Login",
             cpf="52998224725",
+        )
+        self.usuario.user_permissions.add(
+            Permission.objects.get(
+                content_type__app_label="cisternas",
+                codename="view_cisterna",
+            )
         )
 
     def test_login_e_publico(self):

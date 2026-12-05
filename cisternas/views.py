@@ -14,7 +14,7 @@ def _cisternas_visiveis(request):
 
 
 @login_required
-@permission_required('cisternas.view_cisterna', raise_exception=True)
+@permission_required("cisternas.view_cisterna", raise_exception=True)
 def cisterna_listar(request):
     cisternas = _cisternas_visiveis(request)
 
@@ -28,7 +28,7 @@ def cisterna_listar(request):
 
 
 @login_required
-@permission_required('cisternas.add_cisterna', raise_exception=True)
+@permission_required("cisternas.add_cisterna", raise_exception=True)
 def cisterna_criar(request):
     if request.method == "POST":
         form = CisternaForm(request.POST, usuario_logado=request.user)
@@ -55,7 +55,7 @@ def cisterna_criar(request):
 
 
 @login_required
-@permission_required('cisternas.view_cisterna', raise_exception=True)
+@permission_required("cisternas.view_cisterna", raise_exception=True)
 def cisterna_detalhar(request, pk):
     cisterna = get_object_or_404(_cisternas_visiveis(request), pk=pk)
 
@@ -68,7 +68,7 @@ def cisterna_detalhar(request, pk):
 
 
 @login_required
-@permission_required('cisternas.change_cisterna', raise_exception=True)
+@permission_required("cisternas.change_cisterna", raise_exception=True)
 def cisterna_editar(request, pk):
     cisterna = get_object_or_404(_cisternas_visiveis(request), pk=pk)
 
@@ -103,7 +103,7 @@ def cisterna_editar(request, pk):
 
 
 @login_required
-@permission_required('cisternas.delete_cisterna', raise_exception=True)
+@permission_required("cisternas.delete_cisterna", raise_exception=True)
 def cisterna_excluir(request, pk):
     cisterna = get_object_or_404(_cisternas_visiveis(request), pk=pk)
 

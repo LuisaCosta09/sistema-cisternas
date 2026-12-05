@@ -48,24 +48,24 @@
                     {% if request.user.is_authenticated %}
 
                         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                            <li class="nav-item">
+                            {% if perms.cisternas.view_cisterna %}<li class="nav-item">
                                 <a class="nav-link {% if '/cisternas/' in request.path %}active{% endif %}"
                                    href="{% url 'cisterna_listar' %}">Cisternas</a>
-                            </li>
-                            <li class="nav-item">
+                            </li>{% endif %}
+                            {% if perms.monitoramentos.view_monitoramento %}<li class="nav-item">
                                 <a class="nav-link {% if '/monitoramentos/' in request.path %}active{% endif %}"
                                    href="{% url 'monitoramento_listar' %}">Monitoramentos</a>
-                            </li>
-                            <li class="nav-item">
+                            </li>{% endif %}
+                            {% if perms.alertas.view_alerta %}<li class="nav-item">
                                 <a class="nav-link {% if '/alertas/' in request.path %}active{% endif %}"
                                    href="{% url 'alerta_listar' %}">Alertas</a>
-                            </li>
-                            <li class="nav-item">
+                            </li>{% endif %}
+                            {% if perms.abastecimentos.view_abastecimento %}<li class="nav-item">
                                 <a class="nav-link {% if '/abastecimentos/' in request.path %}active{% endif %}"
                                    href="{% url 'abastecimento_listar' %}">Abastecimentos</a>
-                            </li>
+                            </li>{% endif %}
 
-                            {% if request.user.is_staff %}
+                            {% if request.user.is_staff and perms.usuarios.view_usuario %}
                             <li class="nav-item">
                                 <a class="nav-link {% if '/usuarios/' in request.path %}active{% endif %}"
                                    href="{% url 'usuario_listar' %}">Usuários</a>
@@ -88,7 +88,7 @@
                                     <li>
                                         <a class="dropdown-item" href="{% url 'admin:index' %}">Painel Django</a>
                                     </li>
-                                {% else %}
+                                {% elif perms.usuarios.view_usuario %}
                                     <li>
                                         <a class="dropdown-item" href="{% url 'usuario_detalhar' request.user.pk %}">Meu perfil</a>
                                     </li>

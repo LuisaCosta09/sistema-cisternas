@@ -1,5 +1,6 @@
 from decimal import Decimal
 
+from django.contrib.auth.models import Permission
 from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
@@ -21,6 +22,45 @@ class IntegracaoEntreAppsTests(TestCase):
             password="senha123",
             nome="Pedro",
             cpf="12345678909",
+        )
+        self.usuario.user_permissions.add(
+            *Permission.objects.filter(
+                content_type__app_label="usuarios",
+                codename__in=(
+                    "view_usuario",
+                    "add_usuario",
+                    "change_usuario",
+                    "delete_usuario",
+                ),
+            )
+        )
+        self.usuario.user_permissions.add(
+            *Permission.objects.filter(
+                content_type__app_label__in=(
+                    "cisternas",
+                    "monitoramentos",
+                    "alertas",
+                    "abastecimentos",
+                ),
+                codename__in=(
+                    "view_cisterna",
+                    "add_cisterna",
+                    "change_cisterna",
+                    "delete_cisterna",
+                    "view_monitoramento",
+                    "add_monitoramento",
+                    "change_monitoramento",
+                    "delete_monitoramento",
+                    "view_alerta",
+                    "add_alerta",
+                    "change_alerta",
+                    "delete_alerta",
+                    "view_abastecimento",
+                    "add_abastecimento",
+                    "change_abastecimento",
+                    "delete_abastecimento",
+                ),
+            )
         )
 
         self.client.force_login(self.usuario)

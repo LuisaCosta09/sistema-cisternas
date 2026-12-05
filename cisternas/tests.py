@@ -2,6 +2,7 @@ from decimal import Decimal
 from types import SimpleNamespace
 
 from django.template.loader import render_to_string
+from django.contrib.auth.models import Permission
 from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
@@ -21,6 +22,17 @@ class CisternaCrudTests(TestCase):
             password="senha123",
             nome="Pedro",
             cpf="12345678909",
+        )
+        self.usuario.user_permissions.add(
+            *Permission.objects.filter(
+                content_type__app_label="cisternas",
+                codename__in=(
+                    "view_cisterna",
+                    "add_cisterna",
+                    "change_cisterna",
+                    "delete_cisterna",
+                ),
+            )
         )
 
         self.client.force_login(self.usuario)

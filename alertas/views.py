@@ -14,7 +14,7 @@ def _alertas_visiveis(request):
 
 
 @login_required
-@permission_required('alertas.view_alerta', raise_exception=True)
+@permission_required("alertas.view_alerta", raise_exception=True)
 def alerta_listar(request):
     alertas = _alertas_visiveis(request)
 
@@ -28,7 +28,7 @@ def alerta_listar(request):
 
 
 @login_required
-@permission_required('alertas.add_alerta', raise_exception=True)
+@permission_required("alertas.add_alerta", raise_exception=True)
 def alerta_criar(request):
     if request.method == "POST":
         form = AlertaForm(request.POST, usuario_logado=request.user)
@@ -55,7 +55,7 @@ def alerta_criar(request):
 
 
 @login_required
-@permission_required('alertas.change_alerta', raise_exception=True)
+@permission_required("alertas.view_alerta", raise_exception=True)
 def alerta_detalhar(request, pk):
     alerta = get_object_or_404(_alertas_visiveis(request), pk=pk)
 
@@ -68,7 +68,7 @@ def alerta_detalhar(request, pk):
 
 
 @login_required
-@permission_required('alertas.delete_alerta', raise_exception=True)
+@permission_required("alertas.change_alerta", raise_exception=True)
 def alerta_editar(request, pk):
     alerta = get_object_or_404(_alertas_visiveis(request), pk=pk)
 
@@ -103,6 +103,7 @@ def alerta_editar(request, pk):
 
 
 @login_required
+@permission_required("alertas.delete_alerta", raise_exception=True)
 def alerta_excluir(request, pk):
     alerta = get_object_or_404(_alertas_visiveis(request), pk=pk)
 

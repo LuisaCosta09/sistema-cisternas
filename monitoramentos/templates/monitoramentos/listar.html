@@ -11,7 +11,7 @@
             Total de monitoramentos registrados: {{ quantidade_monitoramentos }}.
         </p>
     </div>
-    <a class="btn btn-info" href="{% url 'monitoramento_criar' %}">Cadastrar monitoramento</a>
+    {% if perms.monitoramentos.add_monitoramento %}<a class="btn btn-info" href="{% url 'monitoramento_criar' %}">Cadastrar monitoramento</a>{% endif %}
 </div>
 
 {% if monitoramentos %}
@@ -46,8 +46,8 @@
                     <td>
                         <div class="d-flex flex-wrap gap-2">
                             <a class="btn btn-sm btn-outline-neutro" href="{% url 'monitoramento_detalhar' monitoramento.pk %}">Detalhes</a>
-                            <a class="btn btn-sm btn-outline-secondary" href="{% url 'monitoramento_editar' monitoramento.pk %}">Editar</a>
-                            <a class="btn btn-sm btn-outline-danger" href="{% url 'monitoramento_excluir' monitoramento.pk %}">Excluir</a>
+                            {% if perms.monitoramentos.change_monitoramento %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'monitoramento_editar' monitoramento.pk %}">Editar</a>{% endif %}
+                            {% if perms.monitoramentos.delete_monitoramento %}<a class="btn btn-sm btn-outline-danger" href="{% url 'monitoramento_excluir' monitoramento.pk %}">Excluir</a>{% endif %}
                         </div>
                     </td>
                 </tr>
@@ -64,7 +64,7 @@
             Quando houver uma leitura, registre o usuário, a cisterna,
             a data, o nível de água, o consumo e a situação.
         </p>
-        <a class="btn btn-info" href="{% url 'monitoramento_criar' %}">Cadastrar primeiro monitoramento</a>
+        {% if perms.monitoramentos.add_monitoramento %}<a class="btn btn-info" href="{% url 'monitoramento_criar' %}">Cadastrar primeiro monitoramento</a>{% endif %}
     </div>
 </div>
 {% endif %}
