@@ -6,3 +6,4 @@ venv/
 .env.*
 !.env.example
 *.sqlite3-journal
+db.sqlite3
