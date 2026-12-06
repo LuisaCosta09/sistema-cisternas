@@ -59,9 +59,7 @@ class AlertaForm(forms.ModelForm):
 
         help_texts = {
             "cisterna": "Selecione a cisterna relacionada ao alerta.",
-            "tipo": "Informe uma identificação curta para o tipo de alerta.",
             "mensagem": "Descreva de forma objetiva o motivo do alerta.",
-            "status": "Informe a situação atual do alerta.",
             "dataHora": "Informe quando o alerta foi registrado.",
         }
 
@@ -70,17 +68,9 @@ class AlertaForm(forms.ModelForm):
                 "required": "Selecione a cisterna relacionada ao alerta.",
                 "invalid_choice": "Selecione uma cisterna válida.",
             },
-            "tipo": {
-                "required": "Informe o tipo do alerta.",
-                "max_length": "O tipo do alerta ultrapassou o tamanho permitido.",
-            },
             "mensagem": {
                 "required": "Informe a mensagem do alerta.",
                 "max_length": "A mensagem ultrapassou o tamanho permitido.",
-            },
-            "status": {
-                "required": "Informe o status do alerta.",
-                "max_length": "O status ultrapassou o tamanho permitido.",
             },
             "dataHora": {
                 "required": "Informe a data e a hora do alerta.",
@@ -94,13 +84,6 @@ class AlertaForm(forms.ModelForm):
                     "class": "form-select",
                 }
             ),
-            "tipo": forms.TextInput(
-                attrs={
-                    "class": "form-control",
-                    "maxlength": "255",
-                    "placeholder": "Ex.: Nível baixo",
-                }
-            ),
             "mensagem": forms.Textarea(
                 attrs={
                     "class": "form-control",
@@ -108,13 +91,6 @@ class AlertaForm(forms.ModelForm):
                     "maxlength": "255",
                     "data-contador-campo": "contador-mensagem",
                     "placeholder": "Descreva o alerta",
-                }
-            ),
-            "status": forms.TextInput(
-                attrs={
-                    "class": "form-control",
-                    "maxlength": "255",
-                    "placeholder": "Ex.: Pendente",
                 }
             ),
             "dataHora": forms.DateTimeInput(
