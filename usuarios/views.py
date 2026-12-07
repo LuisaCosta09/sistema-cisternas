@@ -8,6 +8,7 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 from abastecimentos.models import Abastecimento
 from cisternas.models import Cisterna
+from .grupos import obter_grupo_operador
 from core.decorators import administrador_required
 from monitoramentos.models import Monitoramento
 
@@ -109,6 +110,7 @@ def usuario_criar(request):
 
         if form.is_valid():
             usuario = form.save()
+            usuario.groups.add(obter_grupo_operador())
 
             messages.success(
                 request,

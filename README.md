@@ -4,10 +4,40 @@ Aplicação web Django para cadastrar e acompanhar cisternas, monitoramentos, al
 
 ## Tecnologias
 
-- Python 3.14.3 no ambiente virtual atualmente utilizado pelo projeto.
-- Django 6.1.2.
+- Python 3.12, 3.13 ou 3.14 (requisito do Django 6.1).
+- Django 6.1.4.
 - SQLite, usando `db.sqlite3` na raiz.
 - Templates Django, HTML, CSS e JavaScript.
+- Bootstrap 5.3.3 (via CDN).
+
+## Integrantes
+
+- Luisa
+- Pedro
+- Ravany
+
+## Diagrama de Classes
+
+O diagrama está em [`Diagrama.png`](Diagrama.png).
+
+## Como clonar
+
+```bash
+git clone https://github.com/LuisaCosta09/sistema-cisternas.git
+cd sistema-cisternas
+```
+
+Depois, siga as seções **Configuração do ambiente** e **Banco de dados e execução** abaixo. Em Linux ou macOS, o ambiente virtual é criado com `python3 -m venv .venv` e ativado com `source .venv/bin/activate`.
+
+## Como testar o sistema
+
+1. Entre em `/entrar/` com o superusuário criado pelo `createsuperuser`. Ele serve para administrar e é um usuário do Django, por isso não aparece na lista de "Usuários" do sistema.
+2. Em `/usuarios/novo/`, cadastre um usuário comum. Ele entra automaticamente no grupo **Operador**, que pode cadastrar cisternas, monitoramentos, alertas e abastecimentos.
+3. Saia, entre com o usuário comum e cadastre uma cisterna. Esse usuário só enxerga os próprios registros.
+
+## Créditos
+
+A página inicial pública (landing page) foi adaptada do template gratuito **NovaPay (templatemo-623)**, de [TemplateMo](https://templatemo.com). Todo o restante da aplicação (models, views, formulários, URLs, permissões e templates internos) foi desenvolvido pelo grupo.
 
 ## Estrutura
 
@@ -25,7 +55,7 @@ Cada app de domínio contém seus models, views baseadas em funções (FBVs), fo
 ## Requisitos
 
 - Windows com PowerShell.
-- Python compatível com Django 6.1; o ambiente virtual usado neste projeto executa Python 3.14.3.
+- Python 3.12, 3.13 ou 3.14.
 - Acesso à internet para instalar o Django.
 
 ## Configuração do ambiente
@@ -43,7 +73,7 @@ Instale as dependências declaradas pelo projeto:
 python -m pip install -r requirements.txt
 ```
 
-O arquivo `requirements.txt` fixa a dependência direta Django em 6.1.2. O `pip` instala também as dependências transitivas necessárias.
+O arquivo `requirements.txt` fixa a dependência direta Django em 6.1.4. O `pip` instala também as dependências transitivas necessárias.
 
 ## Banco de dados e execução
 

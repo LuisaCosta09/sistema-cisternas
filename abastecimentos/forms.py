@@ -132,13 +132,6 @@ class AbastecimentoForm(forms.ModelForm):
                     "placeholder": "Quantidade em litros",
                 }
             ),
-            "tipo": forms.TextInput(
-                attrs={
-                    "class": "form-control",
-                    "maxlength": "255",
-                    "placeholder": "Tipo do abastecimento",
-                }
-            ),
             "observacao": forms.Textarea(
                 attrs={
                     "class": "form-control",
@@ -146,13 +139,6 @@ class AbastecimentoForm(forms.ModelForm):
                     "maxlength": "255",
                     "data-contador-campo": "contador-observacao",
                     "placeholder": "Observação",
-                }
-            ),
-            "status": forms.TextInput(
-                attrs={
-                    "class": "form-control",
-                    "maxlength": "255",
-                    "placeholder": "Ex.: Concluído",
                 }
             ),
         }
